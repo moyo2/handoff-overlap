@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find shared working time across time zones and copy UTC handoff slots.">
+<title>Handoff Overlap</title>
+<link rel="stylesheet" href="style.css">
+<script src="logic.js" defer></script><script src="app.js" defer></script>
+</head>
+<body><main>
+<header><p class="kicker">Remote work planner</p><h1>Handoff Overlap</h1><p>Find shared working time between two places and copy the result in UTC.</p></header>
+<form id="planner"><label>Reference date (UTC)<input id="date" type="date" min="2000-01-01" max="2099-12-31" required></label>
+<div class="teams">
+<fieldset><legend>Team A</legend><label>Time zone<input id="zoneA" list="zones" value="Africa/Lusaka" required></label><div class="hours"><label>Local start<input id="startA" type="time" value="09:00" required></label><label>Local end<input id="endA" type="time" value="17:00" required></label></div></fieldset>
+<fieldset><legend>Team B</legend><label>Time zone<input id="zoneB" list="zones" value="America/New_York" required></label><div class="hours"><label>Local start<input id="startB" type="time" value="09:00" required></label><label>Local end<input id="endB" type="time" value="17:00" required></label></div></fieldset>
+</div>
+<datalist id="zones"><option value="UTC"><option value="Africa/Lusaka"><option value="America/New_York"><option value="America/Los_Angeles"><option value="Europe/London"><option value="Europe/Berlin"><option value="Asia/Kolkata"><option value="Asia/Kathmandu"><option value="Asia/Manila"><option value="Australia/Sydney"><option value="Pacific/Auckland"></datalist>
+<div class="actions"><button type="submit">Find overlap</button><button class="minor" id="example" type="button">Try a daylight-saving example</button></div><p id="error" role="alert" hidden></p>
+</form>
+<section id="result" class="results" aria-labelledby="headline" hidden>
+<h2 id="headline" role="status"></h2><p id="offsets"></p>
+<div id="tracks" aria-hidden="true"></div><ul id="slots"></ul>
+<div id="copy-area" hidden><label for="output">UTC slots, ready to share</label><textarea id="output" rows="2" readonly></textarea><button type="button" id="copy">Copy UTC slots</button><p id="copy-status" role="status"></p></div>
+</section>
+<footer><h2>How the clock works</h2><p>End times earlier than start times run overnight. The reference date is midnight to midnight UTC, not a local date. Under daylight saving, skipped minutes contribute no time and repeated local minutes can contribute twice. Hours repeat daily; holidays are not tracked. Nothing is sent or stored.</p></footer>
+<noscript><p>Enable JavaScript to calculate overlaps in your browser.</p></noscript>
+</main></body></html>
