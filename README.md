@@ -1,5 +1,7 @@
 # Handoff Overlap
 
+**[Try the live demo](https://moyo2.github.io/handoff-overlap/)**
+
 Compare two teams’ recurring local working hours for a selected UTC date. Copy
 precise shared slots. The timeline shows Team A, Team B and their intersection.
 
